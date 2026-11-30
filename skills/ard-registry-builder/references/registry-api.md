@@ -45,7 +45,7 @@ Response envelope:
 ```json
 {
   "results": [
-    { "identifier": "urn:air:acme.com:agent:assistant", "displayName": "...",
+    { "identifier": "urn:air:acme.com:agent/assistant", "displayName": "...",
       "type": "application/a2a-agent-card+json", "url": "https://...",
       "score": 95, "source": "https://registry.acme.com/api/v1/" }
   ],

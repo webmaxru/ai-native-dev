@@ -26,7 +26,7 @@ from urllib.parse import urlparse
 
 SCHEMA_PATH = Path(__file__).resolve().parent.parent / "assets" / "ai-catalog.schema.json"
 
-URN_RE = re.compile(r"^urn:air:[a-zA-Z0-9.-]+(:[a-zA-Z0-9._-]+)+$")
+URN_RE = re.compile(r"^urn:air:[a-zA-Z0-9.-]+:(?:[a-zA-Z0-9._~!$&'()*+,;=@/-]|%[0-9a-fA-F]{2})+(:(?:[a-zA-Z0-9._~!$&'()*+,;=@/-]|%[0-9a-fA-F]{2})+)?$")
 ERROR, WARN, INFO = "ERROR", "WARN", "INFO"
 
 
@@ -198,8 +198,9 @@ def check_entry(entry: dict, base: str, report: Report) -> None:
                        "(NID 'air' = Agentic Resource discovery). Some older docs show 'urn:ai:' - that is incorrect.")
         elif not URN_RE.match(identifier):
             report.add(ERROR, f"{base}.identifier", "urn-format",
-                       "identifier must match urn:air:<publisher>:<namespace?>:<agent-name> "
-                       "(pattern ^urn:air:[a-zA-Z0-9.-]+(:[a-zA-Z0-9._-]+)+$)")
+                       "identifier must match urn:air:<publisher>:<name>[:<kind>] "
+                       "(publisher is an FQDN; name may use RFC 8141 characters incl. '/'; "
+                       "see references/data-model.md)")
         else:
             segments = identifier.split(":")  # urn, air, publisher, ...rest
             publisher = segments[2]
@@ -211,10 +212,6 @@ def check_entry(entry: dict, base: str, report: Report) -> None:
                 report.add(WARN, f"{base}.identifier", "urn-publisher-fqdn",
                            f"publisher '{publisher}' is not a fully qualified domain name. The publisher segment "
                            "should be a verifiable FQDN (e.g. acme.com, github.com) so trust can be anchored in DNS.")
-            if len(segments) < 5:
-                report.add(INFO, f"{base}.identifier", "urn-no-namespace",
-                           "identifier has no <namespace> segment between publisher and agent-name. This is allowed, "
-                           "but namespaces (e.g. finance:trading) help organize larger catalogs.")
 
     # --- Strict Value-or-Reference ---
     has_url, has_data = "url" in entry, "data" in entry

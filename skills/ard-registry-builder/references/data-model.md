@@ -63,21 +63,28 @@ supported languages, certifications, etc. — without requiring any spec change.
 `references/registry-api.md` for filter key syntax.
 
 ## The URN identifier
-Format (RFC 8141): `urn:air:<publisher>:<namespace?>:<agent-name>`
+Format (RFC 8141, AI Catalog grammar): `urn:air:<publisher>:<name>[:<kind>]`
 
 - `urn:air:` — fixed prefix. The NID is **`air`** (Agentic Resource discovery), not `ai`.
 - `<publisher>` — a verifiable FQDN (e.g. `acme.com`, `github.com`, `hf.co`). This is the
   trust anchor: registries extract it and cross-check it against `trustManifest.identity`.
-- `<namespace>` — optional, one or more `:`-separated segments (e.g. `finance:trading`).
-- `<agent-name>` — the terminal short name (e.g. `assistant`, `tax-agent`).
+- `<name>` — publisher-defined structure; use `/` (not `:`) to group, e.g. `finance/tax-agent`.
+  Colons separate only the publisher, the name, and the optional kind.
+- `<kind>` — optional single trailing segment (e.g. `assistant`). Identifiers compare as whole
+  strings, kind included; the publisher is everything before the next colon.
 
-Schema pattern: `^urn:air:[a-zA-Z0-9.-]+(:[a-zA-Z0-9._-]+)+$`
+Schema pattern (name/kind admit RFC 8141 NSS characters, including `/`):
+`^urn:air:[a-zA-Z0-9.-]+:(?:[a-zA-Z0-9._~!$&'()*+,;=@/-]|%[0-9a-fA-F]{2})+(:(?:[a-zA-Z0-9._~!$&'()*+,;=@/-]|%[0-9a-fA-F]{2})+)?$`
+
+Older drafts used `urn:air:<publisher>:<namespace?>:<agent-name>` with colon-separated
+namespaces. Under the current grammar a colon-separated segment after the name is the `<kind>`,
+so move namespaces into the name with `/` (`acme.com:finance:tax` → `acme.com:finance/tax`).
 
 Publisher guidance by context (see `urn-naming-guide` in the spec for full rationale):
-- **Enterprise / own domain** → use the real FQDN everywhere (`urn:air:acme.com:finance:tax`),
+- **Enterprise / own domain** → use the real FQDN everywhere (`urn:air:acme.com:finance/tax`),
   even locally; only the `url` changes between dev and prod.
-- **Solo dev, public** → anchor to a namespace you control: `hf.co:you:tool` (HuggingFace),
-  `github.com:you:tool`, `gitlab.com:you:tool`, `npmjs.com:you:tool`, `pypi.org:you:tool`,
+- **Solo dev, public** → anchor to a namespace you control: `hf.co:you/tool` (HuggingFace),
+  `github.com:you/tool`, `gitlab.com:you/tool`, `npmjs.com:you/tool`, `pypi.org:you/tool`,
   `you.github.io:tool`, `you.vercel.app:tool`, `you.netlify.app:tool`.
 - **Local / private only** → use a reserved placeholder FQDN: `agent.localhost` or
   `example.com`. Never use bare `localhost` as the publisher — it is not globally unique or
