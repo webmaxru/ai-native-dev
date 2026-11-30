@@ -26,7 +26,7 @@ import sys
 import urllib.error
 import urllib.request
 
-URN_RE = re.compile(r"^urn:air:[a-zA-Z0-9.-]+(:[a-zA-Z0-9._-]+)+$")
+URN_RE = re.compile(r"^urn:air:[a-zA-Z0-9.-]+:(?:[a-zA-Z0-9._~!$&'()*+,;=@/-]|%[0-9a-fA-F]{2})+(:(?:[a-zA-Z0-9._~!$&'()*+,;=@/-]|%[0-9a-fA-F]{2})+)?$")
 PASS, FAIL, SKIP = "PASS", "FAIL", "SKIP"
 
 

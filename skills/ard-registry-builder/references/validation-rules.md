@@ -18,7 +18,7 @@ Severity model: **ERROR** blocks (exit 1). **WARN** is advisory (exit 0, unless 
 | :-- | :-- |
 | `schema` | Any structural violation: missing `specVersion`/`entries`/`identifier`/`displayName`/`type`, wrong types, `representativeQueries` not 2–5 (when present), unknown keys where `additionalProperties:false`, etc. |
 | `urn-wrong-nid` | `identifier` starts with `urn:ai:` instead of `urn:air:`. The NID is `air`; `urn:ai:` (seen in some docs) is incorrect. |
-| `urn-format` | `identifier` does not match `^urn:air:[a-zA-Z0-9.-]+(:[a-zA-Z0-9._-]+)+$`. |
+| `urn-format` | `identifier` does not match `urn:air:<publisher>:<name>[:<kind>]` (full pattern in `data-model.md`). |
 | `value-or-reference` | Entry has **both** `url` and `data`, or **neither**. Exactly one is required (ARD §3.4). |
 | `duplicate-identifier` | Two entries share an `identifier`. Identifiers are the discovery primary key and must be unique within a catalog. |
 
@@ -38,7 +38,6 @@ Severity model: **ERROR** blocks (exit 1). **WARN** is advisory (exit 0, unless 
 
 | code | Rule |
 | :-- | :-- |
-| `urn-no-namespace` | `identifier` has no `<namespace>` segment between publisher and agent-name. Allowed, but namespaces help organize larger catalogs. |
 
 ## WARN-level (updated in v0.91)
 

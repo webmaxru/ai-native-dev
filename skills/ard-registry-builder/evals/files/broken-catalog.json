@@ -10,7 +10,7 @@
       "data": { "name": "Support Assistant" }
     },
     {
-      "identifier": "urn:air:partnerly.io:billing:reconciler",
+      "identifier": "urn:air:partnerly.io:billing/reconciler",
       "displayName": "Billing Reconciler",
       "type": "application/mcp-server-card+json",
       "url": "https://api.partnerly.io/mcp/billing.json",

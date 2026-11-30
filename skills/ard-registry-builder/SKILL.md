@@ -60,7 +60,7 @@ the local file.
 1. Pick the closest template and scaffold it:
    `python scripts/new_catalog.py --template enterprise --publisher mycorp.com --host "MyCorp AI" --out ./ard.json`.
    (Without scaffolding, copy a file from `assets/templates/`.)
-2. For each resource, set `identifier` (`urn:air:<publisher>:<namespace?>:<name>`),
+2. For each resource, set `identifier` (`urn:air:<publisher>:<name>[:<kind>]`; group with `/` inside the name),
    `displayName`, `type` (the artifact's media type), and **exactly one** of `url` or `data`.
 3. Add `description`, `tags`, `capabilities`, and especially `representativeQueries` (2–5
    natural-language queries) — the single biggest lever for being found by semantic search.
