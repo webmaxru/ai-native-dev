@@ -70,6 +70,12 @@ apm install commit-commands@claude-code-plugins
 apm install --mcp io.github.github/github-mcp-server --transport http
 ```
 
+Let one teammate use a different agent tool without changing the team setup. This stays in their clone only and never enters git or `apm.lock.yaml`:
+
+```text
+apm targets add cursor --local
+```
+
 Verify that deployed files match the lockfile in CI:
 
 ```text
