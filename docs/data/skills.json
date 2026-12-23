@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-25T21:26:38.478Z",
+  "generatedAt": "2026-12-23T05:30:32.342Z",
   "totalSkills": 19,
   "plugins": [
     {
@@ -222,7 +222,7 @@
           "dirName": "enonic-library-reference",
           "description": "Enonic XP server-side JavaScript/TypeScript API reference for all /lib/xp/* libraries. Provides function signatures, parameters, return types, and usage examples for lib-content, lib-node, lib-auth, lib-portal, lib-context, lib-event, lib-task, lib-repo, lib-io, lib-mail, lib-schema, lib-project, lib-export, lib-scheduler, lib-value, lib-i18n, lib-websocket, lib-admin, lib-app, lib-auditlog, lib-cluster, lib-common, lib-grid, and lib-vhost. Use when looking up Enonic XP library functions, parameter shapes, return types, or usage examples. Do not use for Guillotine GraphQL queries, content type schema definitions, Enonic CLI commands, or non-Enonic JavaScript APIs.",
           "shortDescription": "Enonic XP server-side JavaScript/TypeScript API reference for all /lib/xp/* libraries.",
-          "version": "1.5",
+          "version": "1.6",
           "author": "webmaxru",
           "license": "MIT",
           "githubUrl": "https://github.com/webmaxru/enonic-agent-skills/tree/main/skills/enonic-library-reference",
