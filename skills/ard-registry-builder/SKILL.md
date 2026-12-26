@@ -13,7 +13,7 @@ description: >-
 license: MIT
 metadata:
   author: webmaxru
-  version: "1.4"
+  version: "1.5"
 ---
 
 # ARD Registry Builder
