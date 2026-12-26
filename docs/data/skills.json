@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T22:45:25.348Z",
+  "generatedAt": "2026-12-26T22:50:09.101Z",
   "totalSkills": 19,
   "plugins": [
     {
@@ -69,7 +69,7 @@
           "dirName": "language-detector-api",
           "description": "Implements and debugs browser Language Detector API integrations in JavaScript or TypeScript web apps. Use when adding LanguageDetector support checks, availability and model download flows, session creation, detect() calls, input-usage measurement, permissions-policy handling, or compatibility fallbacks for built-in language detection. Don't use for server-side language detection SDKs, cloud translation services, or generic NLP pipelines.",
           "shortDescription": "Implements and debugs browser Language Detector API integrations in JavaScript or TypeScript web apps.",
-          "version": "1.5",
+          "version": "1.6",
           "author": "webmaxru",
           "license": "MIT",
           "githubUrl": "https://github.com/webmaxru/web-ai-agent-skills/tree/main/skills/language-detector-api",
@@ -80,7 +80,7 @@
           "dirName": "prompt-api",
           "description": "Implements and debugs browser Prompt API integrations in JavaScript or TypeScript web apps. Use when adding LanguageModel availability checks, session creation, prompt or promptStreaming flows, structured output, download progress UX, or iframe permission-policy handling. Don't use for server-side LLM SDKs, REST AI APIs, or non-browser providers.",
           "shortDescription": "Implements and debugs browser Prompt API integrations in JavaScript or TypeScript web apps.",
-          "version": "1.5",
+          "version": "1.6",
           "author": "webmaxru",
           "license": "MIT",
           "githubUrl": "https://github.com/webmaxru/web-ai-agent-skills/tree/main/skills/prompt-api",
@@ -113,7 +113,7 @@
           "dirName": "webmcp",
           "description": "Implements and debugs browser WebMCP integrations in JavaScript or TypeScript web apps. Use when exposing imperative tools through document.modelContext (with a navigator.modelContext fallback), annotating HTML forms for declarative tools, handling agent-invoked form flows, or validating WebMCP behavior in the current Chrome preview. Don't use for server-side MCP servers, REST tool backends, or non-browser providers.",
           "shortDescription": "Implements and debugs browser WebMCP integrations in JavaScript or TypeScript web apps.",
-          "version": "1.9",
+          "version": "1.10",
           "author": "webmaxru",
           "license": "MIT",
           "githubUrl": "https://github.com/webmaxru/web-ai-agent-skills/tree/main/skills/webmcp",
@@ -135,7 +135,7 @@
           "dirName": "writing-assistance-apis",
           "description": "Implements and debugs browser Summarizer, Writer, and Rewriter integrations in JavaScript or TypeScript web apps. Use when adding availability checks, model download UX, session creation, summarize or write or rewrite flows, streaming output, abort handling, or permissions-policy constraints for built-in writing assistance APIs. Don't use for generic prompt engineering, server-side LLM SDKs, or cloud AI services.",
           "shortDescription": "Implements and debugs browser Summarizer, Writer, and Rewriter integrations in JavaScript or TypeScript web apps.",
-          "version": "1.5",
+          "version": "1.6",
           "author": "webmaxru",
           "license": "MIT",
           "githubUrl": "https://github.com/webmaxru/web-ai-agent-skills/tree/main/skills/writing-assistance-apis",
