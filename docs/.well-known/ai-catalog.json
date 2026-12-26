@@ -205,16 +205,18 @@
       "displayName": "webmcp",
       "type": "application/ai-skill",
       "url": "https://github.com/webmaxru/web-ai-agent-skills/tree/main/skills/webmcp",
-      "description": "Implements and debugs browser WebMCP integrations in JavaScript or TypeScript web apps. Use when exposing imperative tools through document.modelContext (with a navigator.modelContext fallback), annotating HTML forms for declarative tools, handling agent-invoked form flows, or validating WebMCP behavior in the current Chrome preview. Don't use for server-side MCP servers, REST tool backends, or non-browser providers.",
+      "description": "Implements and debugs browser WebMCP integrations in JavaScript or TypeScript web apps. Use when exposing imperative tools through document.modelContext with fallbacks for older Chrome builds, signaling asynchronous tool readiness, discovering or executing page tools from an in-page agent, annotating HTML forms for declarative tools, handling agent-invoked form flows, or validating WebMCP behavior in current Chrome builds. Don't use for server-side MCP servers, REST tool backends, or non-browser providers.",
       "tags": [
         "webmcp"
       ],
       "representativeQueries": [
+        "signaling asynchronous tool readiness",
+        "discovering or executing page tools from an in-page agent",
         "annotating HTML forms for declarative tools",
         "handling agent-invoked form flows",
-        "validating WebMCP behavior in the current Chrome preview"
+        "validating WebMCP behavior in current Chrome builds"
       ],
-      "version": "1.10",
+      "version": "1.11",
       "metadata": {
         "author": "webmaxru",
         "license": "MIT",
