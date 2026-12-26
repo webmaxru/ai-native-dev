@@ -107,6 +107,7 @@ APM enforces two layers of MCP server security:
 
 Key points:
 * An `executables:` policy section can require approval before hooks and MCP servers deploy; an inventory can be exported as CycloneDX or SPDX on demand. Verify exact syntax in the Governance Guide.
+* `apm config set policy-source` plus an administrator's machine policy applies the same rules to `apm install -g` on developer machines. Verify exact syntax in the Governance Guide.
 * In CI, `apm install --frozen` fails when `apm.yml` and `apm.lock.yaml` disagree, and `apm audit --ci` checks the repository against policy.
 * Policy is enforced automatically at `apm install`; no extra command is needed.
 * Transitive MCP servers that violate policy are blocked before they reach disk.
