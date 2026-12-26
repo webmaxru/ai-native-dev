@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T05:30:32.342Z",
+  "generatedAt": "2026-12-26T22:45:25.348Z",
   "totalSkills": 19,
   "plugins": [
     {
@@ -15,7 +15,7 @@
           "dirName": "agent-package-manager",
           "description": "Installs, configures, audits, and operates Agent Package Manager (APM) in repositories. Use when initializing apm.yml, installing or updating packages, validating manifests, managing lockfiles, compiling agent context, browsing MCP servers, setting up runtimes, or packaging resolved context for CI and team distribution. Don't use for writing a single skill by hand, generic package managers like npm or pip, or non-APM agent configuration systems.",
           "shortDescription": "Installs, configures, audits, and operates Agent Package Manager (APM) in repositories.",
-          "version": "1.11",
+          "version": "1.12",
           "author": "webmaxru",
           "license": "MIT",
           "githubUrl": "https://github.com/webmaxru/ai-native-dev/tree/main/skills/agent-package-manager",
@@ -37,7 +37,7 @@
           "dirName": "ard-registry-builder",
           "description": "Build, validate, test, and update registries and catalogs that follow the Agentic Resource Discovery (ARD) specification. Use this whenever the user works with an ai-catalog.json, a capability manifest, an ARD/AIR catalog or Agent Registry, urn:air: identifiers, trustManifest/attestations, representativeQueries, or an Agent Finder / discovery service — including authoring a new manifest, scaffolding one, fixing schema or URN errors, running conformance/validation, probing a registry's /search, /explore, or /agents REST endpoints, reviewing trust and federation metadata, or preparing to publish at /.well-known/ai-catalog.json. Trigger it even when the user only says \"ARD\", \"agentic resource discovery\", \"AI catalog manifest\", \"agent registry\", or \"make agents discoverable\" without naming the file.",
           "shortDescription": "Build, validate, test, and update registries and catalogs that follow the Agentic Resource Discovery (ARD) specification.",
-          "version": "1.4",
+          "version": "1.5",
           "author": "webmaxru",
           "license": "MIT",
           "githubUrl": "https://github.com/webmaxru/ai-native-dev/tree/main/skills/ard-registry-builder",
@@ -102,7 +102,7 @@
           "dirName": "translator-api",
           "description": "Implements and debugs browser Translator API integrations in JavaScript or TypeScript web apps. Use when adding Translator support checks, language-pair availability flows, model download UX, session creation, translate() or translateStreaming() calls, input-usage measurement, or permissions-policy handling for on-device translation. Don't use for server-side translation SDKs, cloud translation services, or generic multilingual content pipelines.",
           "shortDescription": "Implements and debugs browser Translator API integrations in JavaScript or TypeScript web apps.",
-          "version": "1.4",
+          "version": "1.5",
           "author": "webmaxru",
           "license": "MIT",
           "githubUrl": "https://github.com/webmaxru/web-ai-agent-skills/tree/main/skills/translator-api",

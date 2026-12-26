@@ -23,7 +23,7 @@
         "managing lockfiles",
         "compiling agent context"
       ],
-      "version": "1.11",
+      "version": "1.12",
       "metadata": {
         "author": "webmaxru",
         "license": "MIT",
@@ -72,7 +72,7 @@
         "urn:air: identifiers",
         "trustManifest/attestations"
       ],
-      "version": "1.4",
+      "version": "1.5",
       "metadata": {
         "author": "webmaxru",
         "license": "MIT",
@@ -192,7 +192,7 @@
         "session creation",
         "translate() or translateStreaming() calls"
       ],
-      "version": "1.4",
+      "version": "1.5",
       "metadata": {
         "author": "webmaxru",
         "license": "MIT",
