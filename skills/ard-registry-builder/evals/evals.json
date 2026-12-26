@@ -42,7 +42,7 @@
     },
     {
       "id": 4,
-      "prompt": "Add SOC2 Type 2 and SPIFFE attestations to our urn:air:mycorp.io:finance:tax-agent entry and bump its version to 1.3.0.",
+      "prompt": "Add SOC2 Type 2 and SPIFFE attestations to our urn:air:mycorp.io:finance/tax-agent entry and bump its version to 1.3.0.",
       "expected_output": "Adds a trustManifest with identity aligned to mycorp.io, attestations each carrying type, uri, and mediaType, sets version to 1.3.0 and refreshes updatedAt. The entry still passes validation.",
       "files": [],
       "expectations": [
