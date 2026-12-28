@@ -16,7 +16,7 @@ Useful optional top-level fields:
 ```yaml
 description: Shared AI-native project setup
 author: Contoso
-target: all
+targets: [copilot, claude]
 type: hybrid
 scripts:
   review: codex review.prompt.md
@@ -29,6 +29,8 @@ compilation:
     - apm_modules/**
 ```
 
+Use the `targets` list to name the harnesses the team shares. If an existing manifest uses the singular `target`, check the manifest schema before rewriting it.
+
 ## Dependency guidance
 
 Prefer these patterns:
@@ -37,6 +39,7 @@ Prefer these patterns:
 * Use `owner/repo/path/to/skill` for a single skill, plugin, or agent stored in a repo subdirectory.
 * Reference individual agent files directly with their full path including the file extension, e.g. `owner/repo/agents/name.agent.md`.
 * Append `#ref` to any GitHub path form when you need a pinned tag or branch, e.g. `owner/repo/plugins/name#v2.1`.
+* A `#ref` can also be a semver range, e.g. `contoso/review-skills#^1.2.0`; the lockfile records the resolved tag and commit.
 * Use a plain path string for Azure DevOps (`dev.azure.com/org/project/_git/path`) or Bitbucket (`bitbucket.org/team/repo#ref`) when no extra options are needed — the same shorthand style as GitHub.
 * Use the `git:` object form for GitLab, Gitea, self-hosted git, or any non-GitHub host that needs explicit `path`, `ref`, or `alias` options alongside a full `https://` URL.
 * Use pinned refs for team-critical dependencies that must not drift unexpectedly.
@@ -78,6 +81,8 @@ dependencies:
         KB_TOKEN: "${KB_TOKEN}"
 ```
 
+Write MCP secrets as `${VAR}` references, never literal values. APM translates them into each harness's syntax and writes the harness-specific MCP files (for example `.mcp.json`, `.cursor/mcp.json`, `.codex/config.toml`), so declare servers in `apm.yml` instead of hand-editing those files.
+
 ## Lockfile rules
 
 Treat `apm.lock.yaml` as the exact resolved state of the dependency graph.
@@ -87,6 +92,7 @@ Key properties:
 * It records resolved commits, refs, and content hashes.
 * It tracks direct and transitive dependency depth.
 * It records `deployed_files`, which drive safe uninstall and prune behavior.
+* It records `resolved_ref`, `resolved_commit`, and per-file `deployed_file_hashes` (`sha256:...`), which expose drift in deployed files.
 * It should be committed for reproducible installs across developers and CI.
 
 Operational consequences:
@@ -100,7 +106,7 @@ Operational consequences:
 
 APM enforces two layers of MCP server security:
 
-1. **Default behavior (no configuration needed):** `apm install` blocks transitive MCP servers by default — any MCP server introduced by a package dependency but not explicitly listed in `dependencies.mcp` is blocked before it reaches disk. No opt-in is required.
+1. **Default behavior (no configuration needed):** a self-defined MCP server introduced by a package dependency is held back until it is declared in `dependencies.mcp` or approved. No opt-in is required.
 2. **Policy layer (optional, org-level):** `apm-policy.yml` can add further restrictions on top of the default block, such as limiting which MCP registries or dependency sources are allowed.
 
 `apm-policy.yml` inheritance flows enterprise → org → repo and is tighten-only (a downstream policy can only add restrictions, never relax them).
