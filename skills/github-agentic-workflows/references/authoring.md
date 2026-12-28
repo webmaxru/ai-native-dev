@@ -33,9 +33,9 @@ GH-AW supports multiple runner types:
 
 1. **GitHub-hosted runners** (default): standard Actions Linux runners.
 2. **Self-hosted runners and ARC**: deploy on Linux self-hosted runners, including Actions Runner Controller (ARC) with Docker-in-Docker.
-3. **MicroVM isolation**: on compatible runners, agents execute inside KVM-isolated Docker sbx microVMs for stronger sandbox boundaries.
+3. **MicroVM isolation (preview)**: on compatible hosts, Cloud Hypervisor and NVX microVMs are available as alternatives to Docker isolation.
 
-Use self-hosted or ARC runners when the repository needs custom toolchains, private network access, or tighter hardware controls. MicroVM isolation is available on compatible self-hosted runners and adds an extra containment layer beyond the standard network firewall.
+Use self-hosted or ARC runners when the repository needs custom toolchains, private network access, or tighter hardware controls. To use internal mirrors or registries, point action and container pins at them through `aw.json`, then recompile. Upgrading the CLI alone does not change existing lock files.
 
 ## Creation Paths
 
@@ -65,9 +65,8 @@ Useful frontmatter fields for professional workflows:
 3. `resources` for install-time companion files.
 4. `dependencies` for APM-managed skills and prompts.
 5. `runtimes` when tool or script versions matter.
-6. `concurrency`, `timeout-minutes`, and `max-ai-credits` for operational and cost control.
+6. `concurrency`, `timeout-minutes`, `max-ai-credits`, and `max-daily-ai-credits` for operational and cost control.
 7. `mcp:` when the workflow needs custom tools or integrations via Model Context Protocol servers.
-8. `max-ai-credits:` to cap the AI Credits (AIC) a single run may consume and prevent runaway inference spend.
 
 Built-in engines and their activation keys:
 
@@ -81,11 +80,13 @@ Built-in engines and their activation keys:
 
 `engine: pi` is an experimental multi-provider agent. Use `copilot-sdk: true` alongside `engine: copilot` to activate Copilot SDK mode for advanced multi-provider routing.
 
-Third-party engines such as `cursor`, `kiro`, `aider`, `crush` (Charmbracelet), and `opencode` (provider-agnostic BYOK supporting 75+ models) are available as importable shared engine definitions. Use `gh aw add` with the engine's publisher-maintained definition repository to import them. The built-in engine list above covers the common cases.
+The current docs also list Antigravity as an engine (see `https://github.github.com/gh-aw/engines/agy/`). Read that page and check the installed CLI before choosing an engine key or secret, and before changing an existing Gemini workflow.
+
+Third-party engines are not built-ins. The docs label the Cursor, Kiro, and OpenCode samples unsupported (`https://github.github.com/gh-aw/reference/third-party-agent/#unsupported-engine-samples`). Aider, Crush, or custom definitions can be brought in as shared imported engines (`https://github.github.com/gh-aw/reference/third-party-agent/#shared-imported-engines`).
 
 Practical default: use `engine: copilot` unless the repository explicitly needs another model provider and is already wired for that provider's secret and runtime expectations.
 
-Supported built-in engines: GitHub Copilot, Claude Code, OpenAI Codex, Google Gemini, and Pi. To use the Copilot SDK as the inference layer instead of a separate AI engine, set `copilot-sdk: true` in the engine configuration.
+To use the Copilot SDK as the inference layer instead of a separate AI engine, set `copilot-sdk: true` in the engine configuration.
 
 ## Authoring Style
 
@@ -154,5 +155,5 @@ For authoring with agents:
 2. Use the debugging prompt at `https://raw.githubusercontent.com/github/gh-aw/main/debug.md` for failed runs.
 3. Use the official GH-AW agent file at `https://raw.githubusercontent.com/github/gh-aw/main/.github/aw/github-agentic-workflows.md` when the repository itself uses a coding agent for workflow authoring and needs the canonical authoring guidance in a form the agent can read directly.
 4. Use the planner or dictation prompts from the official docs when task shaping is the bottleneck rather than workflow syntax.
-5. Use the interactive workshop at `https://github.github.com/gh-aw/workshop/` for hands-on exercises that cover installation, authoring, and running agentic workflows end to end.
+5. Use the interactive workshop at `https://githubnext.github.io/gh-aw-workshop/` for hands-on exercises that cover installation, authoring, and running agentic workflows end to end.
 6. If strict mode rejects external-source domains that are still required for the task, add deterministic pre-steps that fetch those sources to local files and instruct the agent to use the local copies.

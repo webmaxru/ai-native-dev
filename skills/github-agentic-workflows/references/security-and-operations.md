@@ -6,13 +6,14 @@ Use this reference when a workflow needs security review, authentication design,
 
 GitHub Agentic Workflows uses six named security layers that work together to contain a confused or compromised agent:
 
-1. **Read-only tokens**: The agent receives a GitHub token scoped to read-only permissions. Even if the agent attempts to create a pull request, push code, or delete a file, the underlying token does not allow it.
-2. **Zero secrets in the agent**: The agent process never receives write tokens, API keys, or other sensitive credentials. Those secrets exist only in separate, isolated jobs that run after the agent has finished and its output has passed review.
-3. **Network firewall**: The agent runs inside an isolated container. The Agent Workflow Firewall (AWF) routes all outbound traffic through a Squid proxy that enforces an explicit domain allowlist. Traffic to any other destination is dropped at the kernel level.
-4. **MicroVM isolation**: On compatible self-hosted runners, agents execute inside KVM-isolated Docker sbx microVMs, adding an extra containment boundary beyond the network firewall and sandboxed container.
-5. **Safe outputs**: The agent cannot write to GitHub directly. It produces a structured artifact describing its intended actions. A separate job with scoped write permissions reads that artifact and applies only what the workflow explicitly permits.
-6. **Agentic threat detection**: Before any output is applied, a dedicated threat detection job runs an AI-powered scan of the agent's proposed changes, checking for prompt injection, leaked credentials, and malicious code patterns.
-7. **Compile-time validation**: Schema validation, expression allowlisting, action pinning, and security scanners reject misconfigurations before deployment. Running `gh aw validate --strict` and `gh aw compile` enforces this layer locally before any workflow reaches the runner.
+1. **Compile-time validation**: Schema validation, expression allowlisting, action pinning, and security scanners reject misconfigurations before deployment. Run `gh aw validate --strict` and `gh aw compile` to enforce this layer locally.
+2. **Sandboxed agent**: The agent runs read-only by default inside an isolated container, and the Agent Workflow Firewall (AWF) restricts egress to an explicit domain allowlist. Cloud Hypervisor microVMs are an optional, stronger boundary.
+3. **Credential isolation**: An API proxy holds tokens so the agent never sees them. Write credentials exist only in separate, gated jobs.
+4. **Integrity filtering**: Untrusted GitHub content is filtered before the agent sees it. Integrity policies can filter by author trust and merge status. See [https://github.github.com/gh-aw/reference/integrity/](https://github.github.com/gh-aw/reference/integrity/).
+5. **Threat detection**: A separate job scans proposed changes for prompt injection, leaked credentials, and malicious code patterns before they are applied.
+6. **Safe outputs**: The agent cannot write to GitHub directly. A separate job with scoped write permissions applies only what the workflow explicitly permits.
+
+These describe the default security model. Review custom steps and integrations separately.
 
 Professional use starts by assuming prompts, tools, and repository content can be adversarial or misleading.
 
@@ -35,7 +36,7 @@ Safe outputs are the core professional pattern for repository writes.
 Key points:
 
 1. The agent runs read-only and emits a structured artifact describing its intended actions.
-2. Before any output is applied, a dedicated threat detection job runs an AI-powered scan of the agent's proposed changes. It checks for prompt injection attacks, leaked credentials, and malicious code patterns. If anything looks suspicious, the workflow fails immediately and nothing is written to the repository.
+2. Before any output is applied, a dedicated threat detection job runs an AI-powered scan of the agent's proposed changes. It checks for prompt injection attacks, leaked credentials, and malicious code patterns. Findings follow the configured block or review policy, so check that policy instead of assuming every finding fails the run.
 3. After the threat detection gate, a separate job with scoped write permissions applies only what the workflow explicitly permits: hard limits per operation (such as a maximum of one issue per run), required title prefixes, and label constraints. The agent requests; a gated job decides. See [https://github.github.com/gh-aw/reference/threat-detection/](https://github.github.com/gh-aw/reference/threat-detection/) for the full threat-detection reference.
 4. Common outputs include `create-issue`, `add-comment`, `add-labels`, `create-pull-request`, `dispatch-workflow`, `call-workflow`, `assign-to-agent`, and `create-agent-session`.
 5. `noop`, `missing-tool`, and `missing-data` are critical truthfulness and reliability tools.
@@ -80,7 +81,8 @@ Engine authentication:
 2. Claude: `ANTHROPIC_API_KEY`.
 3. Codex: `OPENAI_API_KEY`.
 4. Gemini: `GEMINI_API_KEY`.
-5. Pi: refer to the Pi engine documentation for the required secret.
+5. Antigravity: refer to the Antigravity engine documentation for the engine key and secret.
+6. Pi: refer to the Pi engine documentation for the required secret.
 
 Additional authentication is usually required for:
 
@@ -122,9 +124,21 @@ Use these signals:
 5. Threat-detection outcomes.
 6. Safe-output previews versus actual writes.
 
-Cost control starts with visibility: use `gh aw logs` and `gh aw audit` to find runs consuming the most time, tokens, and AI Credits, then tighten prompts, triggers, and model choices before spend drifts upward. Set `max-ai-credits:` in frontmatter to cap the AI Credits a single run may consume. For optimization over time, compare cost with outcomes so lower spend still produces useful accepted results. See [https://github.github.com/gh-aw/reference/cost-management/](https://github.github.com/gh-aw/reference/cost-management/) for the full cost-management reference and [https://github.github.com/gh-aw/reference/outcomes/](https://github.github.com/gh-aw/reference/outcomes/) for outcome tracking.
+Cost control starts with visibility: use `gh aw logs` and `gh aw audit` to find runs consuming the most time, tokens, and AI Credits, then tighten prompts, triggers, and model choices before spend drifts upward. Documented guardrails (1 AIC is $0.01):
 
-GH-AW supports OpenTelemetry export: workflow traces and token data can be exported to OTLP backends for dashboards, alerting, and spend analysis. See [https://github.github.com/gh-aw/guides/open-telemetry/](https://github.github.com/gh-aw/guides/open-telemetry/).
+1. `max-ai-credits`: per-run cap, 1,000 AIC by default.
+2. `max-turns`: stops a runaway run. Verify engine support and placement against the installed schema.
+3. `max-daily-ai-credits`: per-workflow 24-hour limit, 5,000 AIC by default; over budget, the agent is skipped.
+
+For optimization over time, compare cost with outcomes so lower spend still produces useful accepted results. See [https://github.github.com/gh-aw/reference/cost-management/](https://github.github.com/gh-aw/reference/cost-management/) for the full cost-management reference and [https://github.github.com/gh-aw/reference/outcomes/](https://github.github.com/gh-aw/reference/outcomes/) for outcome tracking.
+
+GH-AW supports OpenTelemetry export of traces and token data to OTLP backends:
+
+1. Configure `observability.otlp` endpoints and supply headers from secrets. A default endpoint without headers fails the agent job, while delivery failures do not fail the workflow.
+2. Use `gh aw env otel --org <ORG>` for organization-level configuration.
+3. Compact session log export is opt-in through `GH_AW_OTLP_LOGS_ENABLED=true`.
+
+See [https://github.github.com/gh-aw/reference/open-telemetry/](https://github.github.com/gh-aw/reference/open-telemetry/).
 
 ## Operational Hygiene
 
@@ -134,3 +148,4 @@ GH-AW supports OpenTelemetry export: workflow traces and token data can be expor
 4. Use `gh aw update` for sourced workflows and `gh aw upgrade` for repository-wide modernization.
 5. Treat `.lock.yml` files as build artifacts that must stay in sync with compile-time changes.
 6. Re-run validation and verbose compile output after a CLI upgrade before concluding that a workflow shape is still valid.
+7. Treat organization and repository variables as cooperative defaults, not locked policy. Enforce with environments, rulesets, and GitHub Actions policies.

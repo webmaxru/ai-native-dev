@@ -4,7 +4,7 @@ description: Authors, reviews, installs, and debugs GitHub Agentic Workflows in 
 license: MIT
 metadata:
   author: webmaxru
-  version: "1.9"
+  version: "1.10"
 ---
 
 # GitHub Agentic Workflows
@@ -33,9 +33,9 @@ metadata:
 5. Prefer `safe-outputs:` for comments, issues, labels, PRs, agent assignment, and orchestration instead of granting direct write access to the agent.
 6. In safe-output workflows, instruct the agent to call `noop` when no action is required.
 7. Keep `tools:` and `toolsets:` minimal and specific to the task.
-8. Default to `engine: copilot` unless the task explicitly requires another engine and the repository is already prepared for that engine's authentication model. Use `engine: pi` for experimental multi-provider routing or `copilot-sdk: true` for Copilot SDK mode. Third-party engines (cursor, kiro, aider, crush, opencode) are importable via `gh aw add`.
+8. Default to `engine: copilot` unless the task explicitly requires another engine and the repository is already prepared for that engine's authentication model. Use `engine: pi` for experimental multi-provider routing or `copilot-sdk: true` for Copilot SDK mode. Treat third-party engines as imports, not built-ins: the docs label the Cursor, Kiro, and OpenCode samples unsupported, and Aider, Crush, or custom definitions use the shared-import path.
 9. Configure `network:` with least privilege. Prefer ecosystem identifiers such as `node`, `python`, or `github` over individual registry domains when the compiler supports them.
-10. Set `max-ai-credits:` when the workflow runs on a schedule or could trigger large agent turns, to cap per-run AI Credits (AIC) spend before it drifts upward.
+10. Review AI Credits (AIC) guardrails for scheduled or high-volume workflows. Documented defaults are 1,000 AIC per run (`max-ai-credits`) and 5,000 AIC per workflow per 24 hours (`max-daily-ai-credits`); tune both to the expected workload and confirm support in the installed CLI.
 11. If strict mode and the installed CLI reject custom domains that the workflow still needs, prefetch external sources in deterministic setup steps and pass local files into the agent instead of broadly relaxing the firewall.
 12. Do not rely on `${{ steps.<id>.outputs.* }}` placeholders reaching the agent-visible markdown body in real runs. If prompt instructions depend on runtime values, write them into a deterministic local file during setup and tell the agent to read that file.
 13. Use imported or reusable workflows only when the repository genuinely benefits from shared logic or orchestration.
