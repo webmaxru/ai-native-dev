@@ -2,7 +2,7 @@ name: my-project
 version: 1.0.0
 description: Shared AI-native project setup
 author: Team Name
-target: all
+targets: [copilot, claude]
 type: hybrid
 
 scripts:
